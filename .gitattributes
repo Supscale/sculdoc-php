@@ -1,0 +1,10 @@
+# Left out of the archives of Packagist (composer install --prefer-dist)
+/tests export-ignore
+/package.json export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml export-ignore
+/composer.lock export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+
+/.github export-ignore

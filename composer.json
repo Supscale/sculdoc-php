@@ -1,0 +1,65 @@
+{
+	"name": "supscale/sculdoc-client",
+	"description": "Official PHP client of the Sculdoc API: PDF documents from versioned templates, batches, data contracts, imports, sending PDFs for signature with Sculdoc Sign, webhooks",
+	"type": "library",
+	"keywords": [
+		"sculdoc",
+		"pdf",
+		"pdf-generation",
+		"document-generation",
+		"templates",
+		"pdf-a",
+		"pdf-ua",
+		"factur-x",
+		"e-signature",
+		"pades",
+		"webhooks",
+		"api-client",
+		"sdk",
+		"php",
+		"psr-18"
+	],
+	"homepage": "https://sculdoc.com/en/docs/integration",
+	"license": "Apache-2.0",
+	"authors": [{ "name": "Supscale", "email": "contact@supscale.com", "homepage": "https://sculdoc.com" }],
+	"support": {
+		"email": "contact@supscale.com",
+		"issues": "https://github.com/Supscale/sculdoc-php/issues",
+		"source": "https://github.com/Supscale/sculdoc-php",
+		"docs": "https://sculdoc.com/en/docs/integration"
+	},
+	"require": {
+		"php": ">=8.2",
+		"ext-json": "*",
+		"php-http/discovery": "^1.20",
+		"psr/http-client": "^1.0.3",
+		"psr/http-client-implementation": "^1.0",
+		"psr/http-factory": "^1.1",
+		"psr/http-factory-implementation": "^1.0",
+		"psr/http-message": "^1.1 || ^2.0"
+	},
+	"require-dev": {
+		"guzzlehttp/guzzle": "^8.6",
+		"nyholm/psr7": "^1.8.3",
+		"phpstan/phpstan": "^2.3.7",
+		"phpunit/phpunit": "^13.4.8"
+	},
+	"autoload": {
+		"psr-4": { "Sculdoc\\Client\\": "src/" }
+	},
+	"autoload-dev": {
+		"psr-4": { "Sculdoc\\Client\\Tests\\": "tests/" }
+	},
+	"archive": {
+		"exclude": ["/vendor", "/dist", "/.phpunit.cache"]
+	},
+	"config": {
+		"sort-packages": true,
+		"allow-plugins": { "php-http/discovery": false },
+		"platform-check": false
+	},
+	"scripts": {
+		"lint": "phpstan analyse --no-progress --memory-limit=1G",
+		"test": "phpunit"
+	}
+}
