@@ -13,6 +13,7 @@ use Sculdoc\Client\Generated\Model\SignEnvelopeDetail;
 use Sculdoc\Client\Generated\Model\SignEnvelopePlaced;
 use Sculdoc\Client\Generated\Model\SignFieldInputAnyOf;
 use Sculdoc\Client\Generated\Model\SignFieldInputAnyOf1;
+use Sculdoc\Client\Generated\Model\SignEnvelopeUpdate;
 use Sculdoc\Client\Generated\Model\SignFieldsUpdate;
 use Sculdoc\Client\Generated\Model\SignGuide;
 use Sculdoc\Client\Generated\Model\SignOverview;
@@ -79,6 +80,19 @@ use Sculdoc\Client\Generated\Model\SignVerification;
  *     levelAcknowledged?: bool|null,
  *     keepDocuments?: bool|null,
  *     send?: bool|null,
+ * }
+ * @phpstan-type SignEnvelopeChanges array{
+ *     title?: string,
+ *     message?: string|null,
+ *     signingOrder?: string,
+ *     locale?: string,
+ *     expiresInDays?: int,
+ *     reminderDays?: list<int>,
+ *     recipients?: list<SignRecipientOptions|array{id?: string, name: string, email: string}>,
+ *     documentType?: string|null,
+ *     documentCountry?: string|null,
+ *     levelAcknowledged?: bool,
+ *     keepDocuments?: bool,
  * }
  * @phpstan-type SignFieldsBody array{
  *     fields: list<array{recipient: string, type?: string, name?: string, page?: int, box?: list<int|float>}>,
@@ -185,6 +199,19 @@ final class Sign
 	public function send(string $id): SignEnvelope
 	{
 		return $this->client->callJson('POST', self::path($id, 'send'), null, SignEnvelope::class);
+	}
+
+	/**
+	 * Changes a draft before it is sent: its terms and, when given, the whole list of its recipients (a recipient kept
+	 * by its `id` keeps its fields; a missing one is removed with them). The terms left out stay as they are.
+	 *
+	 * @param SignEnvelopeChanges|SignEnvelopeUpdate $changes
+	 *
+	 * @throws ApiException `sign.not_draft` (409) once the envelope is sent
+	 */
+	public function update(string $id, array|SignEnvelopeUpdate $changes): SignEnvelopePlaced
+	{
+		return $this->client->callJson('PATCH', self::path($id), $changes, SignEnvelopePlaced::class);
 	}
 
 	/**
@@ -326,8 +353,9 @@ final class Sign
 	/**
 	 * The PDF of an envelope.
 	 *
-	 * @param 'final'|'prepared'|'original' $version `final` (sealed, evidence file attached) once completed, `prepared`
-	 *     (the document the recipients sign: page of signatures added, anchors masked), or the `original`
+	 * @param 'final'|'current'|'prepared'|'original' $version `final` (sealed, evidence file attached) once completed,
+	 *     `current` (as it stands, with the signatures applied so far), `prepared` (the document the recipients sign:
+	 *     page of signatures added, anchors masked), or the `original`
 	 *
 	 * @return string The PDF
 	 *

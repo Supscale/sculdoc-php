@@ -252,6 +252,7 @@ class SignEvent implements ModelInterface, ArrayAccess, JsonSerializable
     }
 
     public const TYPE_ENVELOPE_CREATED = 'envelope.created';
+    public const TYPE_ENVELOPE_UPDATED = 'envelope.updated';
     public const TYPE_ENVELOPE_SENT = 'envelope.sent';
     public const TYPE_RECIPIENT_NOTIFIED = 'recipient.notified';
     public const TYPE_RECIPIENT_VIEWED = 'recipient.viewed';
@@ -284,6 +285,7 @@ class SignEvent implements ModelInterface, ArrayAccess, JsonSerializable
     {
         return [
             self::TYPE_ENVELOPE_CREATED,
+            self::TYPE_ENVELOPE_UPDATED,
             self::TYPE_ENVELOPE_SENT,
             self::TYPE_RECIPIENT_NOTIFIED,
             self::TYPE_RECIPIENT_VIEWED,

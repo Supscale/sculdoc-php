@@ -223,6 +223,16 @@ final class SignTest extends TestCase
 		self::assertSame('DELETE', $http->requests[13]->getMethod());
 	}
 
+	public function testChangeADraftBeforeItIsSent(): void
+	{
+		$http = new FakeHttpClient(['PATCH /v1/sign/envelopes/env_1' => FakeHttpClient::json(200, self::placed())]);
+		$sign = self::client($http)->sign();
+		$sign->update('env_1', ['title' => 'Devis v2', 'recipients' => [['id' => 'rcp_1', 'name' => 'Ada', 'email' => 'ada@example.com']]]);
+		self::assertSame('PATCH', $http->requests[0]->getMethod());
+		self::assertSame('https://api.test/v1/sign/envelopes/env_1', (string) $http->requests[0]->getUri());
+		self::assertSame(['title' => 'Devis v2', 'recipients' => [['id' => 'rcp_1', 'name' => 'Ada', 'email' => 'ada@example.com']]], $http->body(0));
+	}
+
 	public function testVerifyAPdfOrADigest(): void
 	{
 		$http = new FakeHttpClient(['POST /v1/sign/public/verify' => FakeHttpClient::json(200, self::verification('unsigned'))]);

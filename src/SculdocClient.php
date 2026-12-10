@@ -48,7 +48,7 @@ use Sculdoc\Client\Generated\ObjectSerializer;
 final class SculdocClient
 {
 	/** Version of this client, sent in the User-Agent header. */
-	public const VERSION = '0.4.0';
+	public const VERSION = '0.5.0';
 
 	private readonly string $base;
 	private readonly ClientInterface $http;
