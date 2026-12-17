@@ -262,6 +262,8 @@ class SignEvent implements ModelInterface, ArrayAccess, JsonSerializable
     public const TYPE_RECIPIENT_OTP_VERIFIED = 'recipient.otp_verified';
     public const TYPE_RECIPIENT_OTP_BLOCKED = 'recipient.otp_blocked';
     public const TYPE_RECIPIENT_OTP_UNBLOCKED = 'recipient.otp_unblocked';
+    public const TYPE_RECIPIENT_IDENTITY_STARTED = 'recipient.identity_started';
+    public const TYPE_RECIPIENT_IDENTITY_CHECKED = 'recipient.identity_checked';
     public const TYPE_RECIPIENT_SIGNATURE_CAPTURED = 'recipient.signature_captured';
     public const TYPE_RECIPIENT_SIGNED = 'recipient.signed';
     public const TYPE_RECIPIENT_SIGNATURE_APPLIED = 'recipient.signature_applied';
@@ -295,6 +297,8 @@ class SignEvent implements ModelInterface, ArrayAccess, JsonSerializable
             self::TYPE_RECIPIENT_OTP_VERIFIED,
             self::TYPE_RECIPIENT_OTP_BLOCKED,
             self::TYPE_RECIPIENT_OTP_UNBLOCKED,
+            self::TYPE_RECIPIENT_IDENTITY_STARTED,
+            self::TYPE_RECIPIENT_IDENTITY_CHECKED,
             self::TYPE_RECIPIENT_SIGNATURE_CAPTURED,
             self::TYPE_RECIPIENT_SIGNED,
             self::TYPE_RECIPIENT_SIGNATURE_APPLIED,

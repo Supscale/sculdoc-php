@@ -63,6 +63,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
         'trusted' => 'bool',
         'permitted' => 'bool',
         'kind' => 'string',
+        'signed_with' => 'string',
         'field' => 'string',
         'name' => 'string',
         'email' => 'string',
@@ -86,6 +87,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
         'trusted' => null,
         'permitted' => null,
         'kind' => null,
+        'signed_with' => null,
         'field' => null,
         'name' => null,
         'email' => null,
@@ -109,6 +111,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
         'trusted' => false,
         'permitted' => false,
         'kind' => false,
+        'signed_with' => true,
         'field' => false,
         'name' => true,
         'email' => true,
@@ -202,6 +205,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
         'trusted' => 'trusted',
         'permitted' => 'permitted',
         'kind' => 'kind',
+        'signed_with' => 'signedWith',
         'field' => 'field',
         'name' => 'name',
         'email' => 'email',
@@ -225,6 +229,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
         'trusted' => 'setTrusted',
         'permitted' => 'setPermitted',
         'kind' => 'setKind',
+        'signed_with' => 'setSignedWith',
         'field' => 'setField',
         'name' => 'setName',
         'email' => 'setEmail',
@@ -248,6 +253,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
         'trusted' => 'getTrusted',
         'permitted' => 'getPermitted',
         'kind' => 'getKind',
+        'signed_with' => 'getSignedWith',
         'field' => 'getField',
         'name' => 'getName',
         'email' => 'getEmail',
@@ -296,6 +302,8 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
     public const KIND_SEAL = 'seal';
     public const KIND_TIMESTAMP = 'timestamp';
     public const KIND_OTHER = 'other';
+    public const SIGNED_WITH_RECIPIENT = 'recipient';
+    public const SIGNED_WITH_PLATFORM = 'platform';
 
     /**
      * Gets allowable values of the enum
@@ -309,6 +317,19 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
             self::KIND_SEAL,
             self::KIND_TIMESTAMP,
             self::KIND_OTHER,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getSignedWithAllowableValues()
+    {
+        return [
+            self::SIGNED_WITH_RECIPIENT,
+            self::SIGNED_WITH_PLATFORM,
         ];
     }
 
@@ -331,6 +352,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('trusted', $data ?? [], null);
         $this->setIfExists('permitted', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
+        $this->setIfExists('signed_with', $data ?? [], null);
         $this->setIfExists('field', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
@@ -388,6 +410,18 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'kind', must be one of '%s'",
                 $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['signed_with'] === null && !$this->isNullableSetToNull('signed_with')) {
+            $invalidProperties[] = "'signed_with' is required";
+        }
+        $allowedValues = self::getSignedWithAllowableValues();
+        if (!is_null($this->container['signed_with']) && !in_array($this->container['signed_with'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'signed_with', must be one of '%s'",
+                $this->container['signed_with'],
                 implode("', '", $allowedValues)
             );
         }
@@ -555,7 +589,7 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets kind
      *
-     * @param string $kind `recipient`: a signature of a recipient, by a certificate of the Sculdoc Sign authority; `seal`: a seal of the platform (or another trusted signature); `timestamp`: a document timestamp; `other`: a signature we do not vouch for
+     * @param string $kind `recipient`: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; `seal`: a seal of the platform (or another trusted signature); `timestamp`: a document timestamp; `other`: a signature we do not vouch for
      *
      * @return $this
      */
@@ -575,6 +609,50 @@ class SignVerifiedSignature implements ModelInterface, ArrayAccess, JsonSerializ
             );
         }
         $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets signed_with
+     *
+     * @return string|null
+     */
+    public function getSignedWith(): ?string
+    {
+        return $this->container['signed_with'];
+    }
+
+    /**
+     * Sets signed_with
+     *
+     * @param string|null $signed_with For a signature of a recipient: `recipient`, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); `platform`, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds
+     *
+     * @return $this
+     */
+    public function setSignedWith(?string $signed_with): static
+    {
+        if (is_null($signed_with)) {
+            array_push($this->openAPINullablesSetToNull, 'signed_with');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('signed_with', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = self::getSignedWithAllowableValues();
+        if (!is_null($signed_with) && !in_array($signed_with, $allowedValues, true)) {
+            throw new InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'signed_with', must be one of '%s'",
+                    $signed_with,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['signed_with'] = $signed_with;
 
         return $this;
     }

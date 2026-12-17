@@ -210,6 +210,7 @@ class ImportOptionsLlm implements ModelInterface, ArrayAccess, JsonSerializable
 
     public const MODEL_SONNET = 'sonnet';
     public const MODEL_HAIKU = 'haiku';
+    public const MODEL_OPUS = 'opus';
 
     /**
      * Gets allowable values of the enum
@@ -221,6 +222,7 @@ class ImportOptionsLlm implements ModelInterface, ArrayAccess, JsonSerializable
         return [
             self::MODEL_SONNET,
             self::MODEL_HAIKU,
+            self::MODEL_OPUS,
         ];
     }
 
@@ -303,7 +305,7 @@ class ImportOptionsLlm implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets model
      *
-     * @param string $model model
+     * @param string $model The model of the organization when the import was asked (`opus`: with its own provider)
      *
      * @return $this
      */

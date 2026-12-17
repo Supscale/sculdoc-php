@@ -63,7 +63,8 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
         'anchors' => '\Sculdoc\Client\Generated\Model\SignPlacementAnchorsInner[]',
         'warnings' => '\Sculdoc\Client\Generated\Model\SignPlacementWarningsInner[]',
         'hide_anchors' => 'bool',
-        'signature_page' => 'string'
+        'signature_page' => 'string',
+        'invisible_signatures' => 'bool'
     ];
 
     /**
@@ -77,7 +78,8 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
         'anchors' => null,
         'warnings' => null,
         'hide_anchors' => null,
-        'signature_page' => null
+        'signature_page' => null,
+        'invisible_signatures' => null
     ];
 
     /**
@@ -91,7 +93,8 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
         'anchors' => false,
         'warnings' => false,
         'hide_anchors' => false,
-        'signature_page' => false
+        'signature_page' => false,
+        'invisible_signatures' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
         'anchors' => 'anchors',
         'warnings' => 'warnings',
         'hide_anchors' => 'hideAnchors',
-        'signature_page' => 'signaturePage'
+        'signature_page' => 'signaturePage',
+        'invisible_signatures' => 'invisibleSignatures'
     ];
 
     /**
@@ -189,7 +193,8 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
         'anchors' => 'setAnchors',
         'warnings' => 'setWarnings',
         'hide_anchors' => 'setHideAnchors',
-        'signature_page' => 'setSignaturePage'
+        'signature_page' => 'setSignaturePage',
+        'invisible_signatures' => 'setInvisibleSignatures'
     ];
 
     /**
@@ -203,7 +208,8 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
         'anchors' => 'getAnchors',
         'warnings' => 'getWarnings',
         'hide_anchors' => 'getHideAnchors',
-        'signature_page' => 'getSignaturePage'
+        'signature_page' => 'getSignaturePage',
+        'invisible_signatures' => 'getInvisibleSignatures'
     ];
 
     /**
@@ -276,6 +282,7 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('warnings', $data ?? [], null);
         $this->setIfExists('hide_anchors', $data ?? [], null);
         $this->setIfExists('signature_page', $data ?? [], null);
+        $this->setIfExists('invisible_signatures', $data ?? [], null);
     }
 
     /**
@@ -330,6 +337,9 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
             );
         }
 
+        if ($this->container['invisible_signatures'] === null) {
+            $invalidProperties[] = "'invisible_signatures' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -510,6 +520,33 @@ class SignPlacement implements ModelInterface, ArrayAccess, JsonSerializable
             );
         }
         $this->container['signature_page'] = $signature_page;
+
+        return $this;
+    }
+
+    /**
+     * Gets invisible_signatures
+     *
+     * @return bool
+     */
+    public function getInvisibleSignatures(): bool
+    {
+        return $this->container['invisible_signatures'];
+    }
+
+    /**
+     * Sets invisible_signatures
+     *
+     * @param bool $invisible_signatures The document declares PDF/UA (or was rendered in the `accessible` profile): it is signed without visible marks, to keep it accessible; the fields placed are not drawn, the signatures are listed on the page of signatures and in the verification
+     *
+     * @return $this
+     */
+    public function setInvisibleSignatures(bool $invisible_signatures): static
+    {
+        if (is_null($invisible_signatures)) {
+            throw new InvalidArgumentException('non-nullable invisible_signatures cannot be null');
+        }
+        $this->container['invisible_signatures'] = $invisible_signatures;
 
         return $this;
     }

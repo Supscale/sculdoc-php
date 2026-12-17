@@ -77,6 +77,7 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
         'decline_reason' => 'string',
         'identification' => 'string',
         'otp_blocked' => 'bool',
+        'identity' => '\Sculdoc\Client\Generated\Model\SignRecipientIdentity',
         'attestation' => '\Sculdoc\Client\Generated\Model\SignRecipientAttestation',
         'appearance' => '\Sculdoc\Client\Generated\Model\SignRecipientAppearance',
         'reassigned_at' => '\DateTime',
@@ -108,6 +109,7 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
         'decline_reason' => null,
         'identification' => null,
         'otp_blocked' => null,
+        'identity' => null,
         'attestation' => null,
         'appearance' => null,
         'reassigned_at' => 'date-time',
@@ -139,6 +141,7 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
         'decline_reason' => true,
         'identification' => true,
         'otp_blocked' => false,
+        'identity' => true,
         'attestation' => true,
         'appearance' => true,
         'reassigned_at' => true,
@@ -240,6 +243,7 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
         'decline_reason' => 'declineReason',
         'identification' => 'identification',
         'otp_blocked' => 'otpBlocked',
+        'identity' => 'identity',
         'attestation' => 'attestation',
         'appearance' => 'appearance',
         'reassigned_at' => 'reassignedAt',
@@ -271,6 +275,7 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
         'decline_reason' => 'setDeclineReason',
         'identification' => 'setIdentification',
         'otp_blocked' => 'setOtpBlocked',
+        'identity' => 'setIdentity',
         'attestation' => 'setAttestation',
         'appearance' => 'setAppearance',
         'reassigned_at' => 'setReassignedAt',
@@ -302,6 +307,7 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
         'decline_reason' => 'getDeclineReason',
         'identification' => 'getIdentification',
         'otp_blocked' => 'getOtpBlocked',
+        'identity' => 'getIdentity',
         'attestation' => 'getAttestation',
         'appearance' => 'getAppearance',
         'reassigned_at' => 'getReassignedAt',
@@ -374,6 +380,7 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('decline_reason', $data ?? [], null);
         $this->setIfExists('identification', $data ?? [], null);
         $this->setIfExists('otp_blocked', $data ?? [], null);
+        $this->setIfExists('identity', $data ?? [], null);
         $this->setIfExists('attestation', $data ?? [], null);
         $this->setIfExists('appearance', $data ?? [], null);
         $this->setIfExists('reassigned_at', $data ?? [], null);
@@ -1080,6 +1087,40 @@ class SignRecipient implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable otp_blocked cannot be null');
         }
         $this->container['otp_blocked'] = $otp_blocked;
+
+        return $this;
+    }
+
+    /**
+     * Gets identity
+     *
+     * @return \Sculdoc\Client\Generated\Model\SignRecipientIdentity|null
+     */
+    public function getIdentity(): ?\Sculdoc\Client\Generated\Model\SignRecipientIdentity
+    {
+        return $this->container['identity'];
+    }
+
+    /**
+     * Sets identity
+     *
+     * @param \Sculdoc\Client\Generated\Model\SignRecipientIdentity|null $identity identity
+     *
+     * @return $this
+     */
+    public function setIdentity(?\Sculdoc\Client\Generated\Model\SignRecipientIdentity $identity): static
+    {
+        if (is_null($identity)) {
+            array_push($this->openAPINullablesSetToNull, 'identity');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('identity', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['identity'] = $identity;
 
         return $this;
     }
